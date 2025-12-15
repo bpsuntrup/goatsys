@@ -66,6 +66,6 @@ class GoatsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def goat_params
-      params.expect(goat: [ :name, :description ])
+      params.expect(goat: [ :name, :description, :sex ])
     end
 end

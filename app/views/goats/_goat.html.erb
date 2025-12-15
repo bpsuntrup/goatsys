@@ -1,6 +1,12 @@
 <div id="<%= dom_id goat %>">
 
   <h2> <%= goat.name %> </h2>
+  <dl>
+    <% if goat.sex %>
+      <dt> Sex </dt>
+      <dd> <%= goat.sex %> </dd>
+    <% end %>
+  </dl>
   <p> <%= goat.description %> </p>
 
 </div>

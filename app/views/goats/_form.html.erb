@@ -20,6 +20,10 @@
     <%= form.label :description, style: "display: block" %>
     <%= form.rich_textarea :description %>
   </div>
+  <div>
+    <%= form.label :sex, style: "display: block" %>
+    <%= form.select :sex, options_for_select(Goat.sexes.keys, selected: goat.sex) %>
+  </div>
 
 
 
