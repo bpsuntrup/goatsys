@@ -28,7 +28,11 @@
       <nav>
         <ul>
           <li><a href="/">Home</a></li>
+          <li><a href="/goats">All Goats</a></li>
           <li><a href="/bucks">Bucks</a></li>
+          <% Goat.cohorts.each do |cohort| %>
+            <li><a href="/cohort/<%= cohort%>"> <%= cohort%></a></li>
+          <% end %>
         </ul>
       </nav>
       <%= yield %>

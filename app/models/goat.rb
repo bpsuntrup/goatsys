@@ -15,4 +15,12 @@ class Goat < ApplicationRecord
   def self.does
     Goat.where([ "sex = ?", sexes[:female] ])
   end
+
+  def self.cohort(cohort_name)
+    Goat.where([ "cohort = ?", cohort_name ])
+  end
+
+  def self.cohorts
+    Goat.distinct.pluck(:cohort).filter do |x| x end
+  end
 end

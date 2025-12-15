@@ -15,4 +15,5 @@ Rails.application.routes.draw do
 
   # BENJAMIN: my own stuff here:
   get "/bucks", to: "goats#bucks"
+  get "/cohort/:cohort", to: "goats#cohort"
 end

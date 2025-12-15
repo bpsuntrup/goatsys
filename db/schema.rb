@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_15_151351) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_15_172520) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,6 +66,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_15_151351) do
     t.date "birth"
     t.date "death"
     t.text "description"
+    t.string "cohort"
     t.index ["dam_id"], name: "index_goats_on_dam_id"
     t.index ["sire_id"], name: "index_goats_on_sire_id"
   end

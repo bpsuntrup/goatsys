@@ -30,9 +30,16 @@
     <%=form.label :sire_id, style: "display: block" %>
     <%=form.select :sire_id, options_for_select(Goat.bucks.map do |b| [b.name,  b.id] end.to_h.merge({"" => nil}), default: "", selected: goat.sire? ? goat.sire.name : "") %>
   </div>
+
   <div>
     <%=form.label :dam_id, style: "display: block" %>
     <%=form.select :dam_id, options_for_select(Goat.does.map do |b| [b.name,  b.id] end.to_h.merge({"" => nil}), default: "", selected: goat.dam? ? goat.dam.name : "") %>
+  </div>
+
+  <div>
+    <%=form.label :cohort, style: "display: block" %>
+    <%=form.select :cohort, options_for_select(Goat.cohorts.push(""), default: "", selected: goat.cohort? ? goat.cohort : "") %>
+    <input id="newcohort" type="text"><button id="addcohortbutton"> Add new cohort </button>
   </div>
 
 
@@ -40,4 +47,20 @@
   <div>
     <%= form.submit %>
   </div>
+
+  <script>
+    (function () {
+      let addcohortbutton = document.getElementById("addcohortbutton");
+      addcohortbutton.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        let newcohort = document.getElementById('newcohort').value;
+        let cohortselect = document.getElementById('goat_cohort');
+        let opt = document.createElement('option');
+        opt.value = newcohort;
+        opt.innerHTML = newcohort;
+        cohortselect.appendChild(opt);
+        cohortselect.value = newcohort;
+      });
+    })()
+  </script>
 <% end %>

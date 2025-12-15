@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, @cohort %>
+
+<h1><%= @cohort %> (listed by age)</h1>
+<p> For more information, click on each doe's name or picture to go to their page</p>
+
+<div id="goats">
+  <% @goats.each do |goat| %>
+    <%= render goat %>
+  <% end %>
+</div>
+
+<%= link_to "New goat", new_goat_path %>
