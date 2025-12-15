@@ -1,4 +1,9 @@
 class Goat < ApplicationRecord
   belongs_to :sire, class_name: "Goat", optional: true
   belongs_to :dam, class_name: "Goat", optional: true
+  enum :sex, [ :male, :female ]
+
+  def children
+    Goat.where([ "sire_id = ? OR dam_id = ?", self.id, self.id ])
+  end
 end
