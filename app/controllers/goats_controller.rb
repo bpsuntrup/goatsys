@@ -21,6 +21,7 @@ class GoatsController < ApplicationController
 
   # POST /goats or /goats.json
   def create
+    puts goat_params
     @goat = Goat.new(goat_params)
 
     respond_to do |format|
@@ -65,6 +66,6 @@ class GoatsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def goat_params
-      params.fetch(:goat, {})
+      params.expect(goat: [ :name, :description ])
     end
 end
