@@ -17,6 +17,21 @@ class GoatsController < ApplicationController
     @goats = Goat.cohort(@cohort)
   end
 
+  # GET /does_for_sale
+  def does_for_sale
+    @goats = Goat.does_for_sale
+  end
+
+  # GET /bucks_for_sale
+  def bucks_for_sale
+    @goats = Goat.bucks_for_sale
+  end
+
+  # GET /wethers_for_sale
+  def wethers_for_sale
+    @goats = Goat.wethers_for_sale
+  end
+
   # GET /goats/1 or /goats/1.json
   def show
   end
@@ -77,6 +92,6 @@ class GoatsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def goat_params
-      params.expect(goat: [ :name, :description, :sex, :sire_id, :dam_id, :cohort ])
+      params.expect(goat: [ :name, :description, :sex, :sire_id, :dam_id, :cohort, :for_sale ])
     end
 end

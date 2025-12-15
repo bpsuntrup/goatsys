@@ -16,4 +16,9 @@ Rails.application.routes.draw do
   # BENJAMIN: my own stuff here:
   get "/bucks", to: "goats#bucks"
   get "/cohort/:cohort", to: "goats#cohort"
+  get "/for-sale", to: "goats#for_sale"
+  get "/does-for-sale", to: "goats#does_for_sale"
+  get "/bucks-for-sale", to: "goats#bucks_for_sale"
+  get "/wethers-for-sale", to: "goats#wethers_for_sale"
+  get "/livestock-guardian-dogs", to: "home#livestock_guardian_dogs"
 end

@@ -23,4 +23,16 @@ class Goat < ApplicationRecord
   def self.cohorts
     Goat.distinct.pluck(:cohort).filter do |x| x end
   end
+
+  def self.does_for_sale
+    Goat.where([ "sex = ? AND for_sale = TRUE", sexes[:female] ])
+  end
+
+  def self.bucks_for_sale
+    Goat.where([ "sex = ? AND for_sale = TRUE", sexes[:male] ])
+  end
+
+  def self.wethers_for_sale
+    Goat.where([ "is_wether = TRUE AND for_sale = TRUE", sexes[:male] ])
+  end
 end

@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Does for Sale" %>
+
+<h1>Does for Sale</h1>
+<%= render "for_sale_blurb" %>
+
+<div id="goats">
+  <% @goats.each do |goat| %>
+    <%= render goat %>
+  <% end %>
+</div>

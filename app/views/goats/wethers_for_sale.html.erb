@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Wethers for Sale" %>
+
+<h1>Wethers for Sale</h1>
+<%= render "for_sale_blurb" %>
+
+<div id="goats">
+  <% @goats.each do |goat| %>
+    <%= render goat %>
+  <% end %>
+</div>
+
+<%= link_to "New goat", new_goat_path %>

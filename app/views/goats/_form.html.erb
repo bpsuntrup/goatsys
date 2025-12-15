@@ -37,6 +37,11 @@
   </div>
 
   <div>
+    <%=form.check_box :for_sale%>
+    <%=form.label :for_sale, "This goat is for sale" %>
+  </div>
+
+  <div>
     <%=form.label :cohort, style: "display: block" %>
     <%=form.select :cohort, options_for_select(Goat.cohorts.push(""), default: "", selected: goat.cohort? ? goat.cohort : "") %>
     <input id="newcohort" type="text"><button id="addcohortbutton"> Add new cohort </button>

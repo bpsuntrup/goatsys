@@ -27,6 +27,10 @@ body {
     background-color: #F4F2E6;
 }
 
+span.for_sale {
+    font-size: 0.5em;
+}
+
 nav {
     background-color: #524234;
     color: #ddd9cd;

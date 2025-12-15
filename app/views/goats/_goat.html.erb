@@ -1,6 +1,11 @@
 <div id="<%= dom_id goat %>">
 
-  <h2> <%= link_to goat.name, goat %> </h2>
+  <h2>
+    <%= link_to goat.name, goat %> 
+    <% if goat.for_sale %>
+      <span class="for_sale"> 🏷️ For sale! </span>
+    <% end %>
+  </h2>
   <dl>
     <% if goat.sex %>
       <dt> Sex </dt>
