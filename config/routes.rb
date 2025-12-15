@@ -12,4 +12,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # BENJAMIN: my own stuff here:
+  get "/bucks", to: "goats#bucks"
 end

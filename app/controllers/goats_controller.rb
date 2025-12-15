@@ -6,6 +6,11 @@ class GoatsController < ApplicationController
     @goats = Goat.all
   end
 
+  # GET /bucks
+  def bucks
+    @goats = Goat.bucks
+  end
+
   # GET /goats/1 or /goats/1.json
   def show
   end

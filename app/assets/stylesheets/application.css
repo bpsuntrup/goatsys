@@ -8,3 +8,54 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+body {
+    font-family: 'Lucida Sans Unicode', 'Lucida Grande', Tahoma, sans-serif;
+  /*font-size: 12px;
+  line-height: 1.8em;*/
+    margin-right: auto;
+  margin-left: auto;
+  background-color: #DCD8BD;
+  color: #493728;
+}
+
+#centerroll {
+    width: 700px;
+    padding: 0 50px 0 50px;
+    margin-right: auto;
+    margin-left: auto;
+    background-color: #F4F2E6;
+}
+
+nav {
+    background-color: #524234;
+    color: #ddd9cd;
+    /*margin: 1em;*/
+    padding: 1em;
+    & ul {
+        list-style-type: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 2em;
+    }
+
+    & a {
+        text-decoration: none;
+        text-transform: uppercase;
+        margin: 1em;
+    }
+
+    & a:link {
+        color: #ddd9cd;
+    }
+    & a:visited {
+        color: #ddd9cd;
+    }
+    & a:hover {
+        color: black;
+    }
+    & a:active {
+        color: black;
+    }
+}
