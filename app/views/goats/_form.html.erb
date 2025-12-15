@@ -30,6 +30,10 @@
     <%=form.label :sire_id, style: "display: block" %>
     <%=form.select :sire_id, options_for_select(Goat.bucks.map do |b| [b.name,  b.id] end.to_h.merge({"" => nil}), default: "", selected: goat.sire? ? goat.sire.name : "") %>
   </div>
+  <div>
+    <%=form.label :dam_id, style: "display: block" %>
+    <%=form.select :dam_id, options_for_select(Goat.does.map do |b| [b.name,  b.id] end.to_h.merge({"" => nil}), default: "", selected: goat.dam? ? goat.dam.name : "") %>
+  </div>
 
 
 

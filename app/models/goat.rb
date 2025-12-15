@@ -11,4 +11,8 @@ class Goat < ApplicationRecord
   def self.bucks
     Goat.where([ "sex = ?", sexes[:male] ])
   end
+
+  def self.does
+    Goat.where([ "sex = ?", sexes[:female] ])
+  end
 end
