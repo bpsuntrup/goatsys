@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_15_000537) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_15_003224) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,6 +51,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_15_000537) do
     t.integer "dam"
     t.bigint "sire_id"
     t.bigint "dam_id"
+    t.boolean "has_semen"
+    t.boolean "for_sale"
+    t.date "birth"
+    t.date "death"
     t.index ["dam_id"], name: "index_goats_on_dam_id"
     t.index ["sire_id"], name: "index_goats_on_sire_id"
   end
