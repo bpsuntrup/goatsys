@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @goat %>
+
+<div>
+  <%= link_to "Edit this goat", edit_goat_path(@goat) %> |
+  <%= link_to "Back to goats", goats_path %>
+
+  <%= button_to "Destroy this goat", @goat, method: :delete %>
+</div>

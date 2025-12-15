@@ -1,0 +1,11 @@
+<% content_for :title, "New goat" %>
+
+<h1>New goat</h1>
+
+<%= render "form", goat: @goat %>
+
+<br>
+
+<div>
+  <%= link_to "Back to goats", goats_path %>
+</div>
