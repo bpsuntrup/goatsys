@@ -7,4 +7,8 @@ class Goat < ApplicationRecord
   def children
     Goat.where([ "sire_id = ? OR dam_id = ?", self.id, self.id ])
   end
+
+  def self.bucks
+    Goat.where([ "sex = ?", sexes[:male] ])
+  end
 end

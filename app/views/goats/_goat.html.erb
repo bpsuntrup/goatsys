@@ -6,6 +6,10 @@
       <dt> Sex </dt>
       <dd> <%= goat.sex %> </dd>
     <% end %>
+    <% if goat.sire %>
+      <dt> Sire </dt>
+      <dd> <%= goat.sire.name %> </dd>
+    <% end %>
   </dl>
   <p> <%= goat.description %> </p>
 
