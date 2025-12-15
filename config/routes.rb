@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 
   # BENJAMIN: my own stuff here:
   get "/bucks", to: "goats#bucks"
@@ -20,5 +20,6 @@ Rails.application.routes.draw do
   get "/does-for-sale", to: "goats#does_for_sale"
   get "/bucks-for-sale", to: "goats#bucks_for_sale"
   get "/wethers-for-sale", to: "goats#wethers_for_sale"
+
   get "/livestock-guardian-dogs", to: "home#livestock_guardian_dogs"
 end
