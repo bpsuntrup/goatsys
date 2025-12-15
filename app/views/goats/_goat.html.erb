@@ -6,11 +6,14 @@
       <span class="for_sale"> 🏷️ For sale! </span>
     <% end %>
   </h2>
+  <% if goat.is_wether %>
+    <p> ♂️ wether </p>
+  <% elsif goat.sex == "male"%>
+    <p> ♂️ buck </p>
+  <% elsif goat.sex == "female" %>
+    <p> ♀️ doe </p>
+  <% end %>
   <dl>
-    <% if goat.sex %>
-      <dt> Sex </dt>
-      <dd> <%= goat.sex %> </dd>
-    <% end %>
     <% if goat.sire %>
       <dt> Sire </dt>
       <dd> <%= link_to goat.sire.name, goat.sire %> </dd>
