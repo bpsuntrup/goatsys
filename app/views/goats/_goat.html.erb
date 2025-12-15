@@ -8,7 +8,7 @@
     <% end %>
     <% if goat.sire %>
       <dt> Sire </dt>
-      <dd> <%= goat.sire.name %> </dd>
+      <dd> <%= link_to goat.sire.name, goat.sire %> </dd>
     <% end %>
   </dl>
   <p> <%= goat.description %> </p>
