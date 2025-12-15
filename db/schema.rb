@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_14_213341) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_15_000537) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,21 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_14_213341) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "goats", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "sex"
+    t.integer "sire"
+    t.integer "dam"
+    t.bigint "sire_id"
+    t.bigint "dam_id"
+    t.index ["dam_id"], name: "index_goats_on_dam_id"
+    t.index ["sire_id"], name: "index_goats_on_sire_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "goats", "goats", column: "dam_id"
+  add_foreign_key "goats", "goats", column: "sire_id"
 end
